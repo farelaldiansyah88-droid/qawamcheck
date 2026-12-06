@@ -205,26 +205,14 @@ function local(text,r){
   const lv={d:'dharuriyyat (kebutuhan pokok)',h:'hajiyyat (penunjang)',t:'tahsiniyyat (pelengkap/keinginan)'}[need];
   const fomo=r?r.gengsi||r.urg:has(['teman','viral','tren','fomo','kehabisan','flash','hitung mundur','takut']);
   const later=r?r.later:has(['paylater','cicil','kredit','utang']);
-  let o=r&&r.zone===0?`Kabar baik: ${r.name} masuk **${Z[0].n}** (${r.score}%). Ini sejalan dengan prinsip qawam (QS. Al-Furqan: 67) selama anggaran tetap aman.
-
-`:`Terima kasih sudah mengeceknya terlebih dahulu. Dari ceritamu, barang ini tampak tergolong **${lv}**.
-
-`;
+  let o=r&&r.zone===0?`Kabar baik: ${r.name} masuk **${Z[0].n}** (${r.score}%). Ini sejalan dengan prinsip qawam (QS. Al-Furqan: 67) selama anggaran tetap aman.\n\n`:`Terima kasih sudah mengeceknya terlebih dahulu. Dari ceritamu, barang ini tampak tergolong **${lv}**.\n\n`;
   if(need==='d')o+='Kebutuhan pokok boleh dipenuhi, apalagi saat harga lebih murah. Bandingkan harga normal yang terpercaya dan beli sesuai jumlah yang terpakai.';
   else if(need==='h')o+='Barang penunjang bisa rasional bila sudah direncanakan. Cek kembali apakah benar-benar mengurangi kesulitan kuliahmu dan apakah yang lama sudah tidak layak.';
   else o+='Tahsiniyyat tidak otomatis salah, tetapi tidak boleh mengalahkan kebutuhan yang lebih mendasar (makan, kos, kuliah). Diskon hanya mengurangi harga; ia tidak membuktikan barang itu dibutuhkan (Rook, 1987).';
-  if(fomo)o+='
-
-Terlihat ada pemicu FOMO atau urgensi waktu. Menurut Cialdini (2009), kelangkaan membuat peluang terasa lebih berharga, dan Przybylski dkk. (2013) menjelaskan dorongan takut tertinggal. QS. Al-A’raf: 31 mengingatkan agar tidak melampaui batas wajar.';
-  if(later)o+='
-
-PayLater hanya menunda beban bayar, bukan menghapusnya. Ukur keputusan dari kapasitas melunasi, bukan kemudahan transaksi.';
-  if(r&&r.zone>0)o+=`
-
-Skor ${r.score}% (${Z[r.zone].n}); ${r.own?'barang serupa masih ada, ':''}${r.pct>=25?'uang saku tergerus '+r.pct.toFixed(0)+'%.':'tinjau ulang pemanfaatannya.'} Hadis At-Tirmidzi menekankan pentingnya meninggalkan hal yang tidak bermanfaat.`;
-  return o+'
-
-**Langkah praktis:** masukkan ke wishlist, beri jeda 24 jam, lalu beli hanya jika masih masuk daftar kebutuhan dan anggaran.';
+  if(fomo)o+='\n\nTerlihat ada pemicu FOMO atau urgensi waktu. Menurut Cialdini (2009), kelangkaan membuat peluang terasa lebih berharga, dan Przybylski dkk. (2013) menjelaskan dorongan takut tertinggal. QS. Al-A’raf: 31 mengingatkan agar tidak melampaui batas wajar.';
+  if(later)o+='\n\nPayLater hanya menunda beban bayar, bukan menghapusnya. Ukur keputusan dari kapasitas melunasi, bukan kemudahan transaksi.';
+  if(r&&r.zone>0)o+=`\n\nSkor ${r.score}% (${Z[r.zone].n}); ${r.own?'barang serupa masih ada, ':''}${r.pct>=25?'uang saku tergerus '+r.pct.toFixed(0)+'%.':'tinjau ulang pemanfaatannya.'} Hadis At-Tirmidzi menekankan pentingnya meninggalkan hal yang tidak bermanfaat.`;
+  return o+'\n\n**Langkah praktis:** masukkan ke wishlist, beri jeda 24 jam, lalu beli hanya jika masih masuk daftar kebutuhan dan anggaran.';
 }
 async function ask(text,r){
   bubble(text,'me'); hist.push({role:'user',content:text}); const b=bubble('Berpikir…','ai'); let out,src;
