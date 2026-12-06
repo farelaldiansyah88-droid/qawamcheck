@@ -7,38 +7,70 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <style>
-:root{--bg:#faf5e9;--card:#fffdf7;--ink:#1f2a24;--mute:#5d6b62;--line:#e6dcc3;--em:#047857;--emsoft:#d9f2e6;--amb:#b45309;--ambsoft:#fdecc8;--cor:#c2410c;--corsoft:#fde0d3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a15;--card:#18251e;--ink:#eaf2ec;--mute:#9db1a5;--line:#2b3d33;--em:#34d399;--emsoft:#15382b;--amb:#fbbf24;--ambsoft:#3d2f10;--cor:#fb923c;--corsoft:#43200f}}
+:root{
+  /* Palet Ocean Ruby Radiance: #029456, #005BB3, #B2DAE4, #F86A38, #D8226C */
+  --bg:#f2f8fa;
+  --card:#ffffff;
+  --ink:#005BB3;
+  --mute:#3d77af;
+  --line:#B2DAE4;
+  --em:#029456;
+  --emsoft:#d6f0e5;
+  --amb:#F86A38;
+  --ambsoft:#fee5dc;
+  --cor:#D8226C;
+  --corsoft:#f9dce8;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#061a2e;
+    --card:#0b2847;
+    --ink:#B2DAE4;
+    --mute:#7eb4cf;
+    --line:#16426e;
+    --em:#029456;
+    --emsoft:#083825;
+    --amb:#F86A38;
+    --ambsoft:#471d0e;
+    --cor:#D8226C;
+    --corsoft:#450b23
+  }
+}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.1rem}
 .mute{color:var(--mute)}.em{color:var(--em)}
 input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem;width:100%;color:var(--ink)}
 label{font-size:.78rem;font-weight:600;color:var(--mute);display:block;margin-bottom:.2rem}
-.btn{background:var(--em);color:var(--bg);font-weight:700;border-radius:.7rem;padding:.6rem 1rem}
+.btn{background:var(--em);color:#ffffff;font-weight:700;border-radius:.7rem;padding:.6rem 1rem}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-.btn2{border:1px solid var(--line);border-radius:.7rem;padding:.55rem .9rem;font-weight:600}
-.tab{padding:.5rem .9rem;border-radius:999px;font-weight:700;font-size:.9rem;border:1px solid var(--line)}
-.tab.on{background:var(--em);color:var(--bg);border-color:var(--em)}
+.btn2{border:1px solid var(--line);border-radius:.7rem;padding:.55rem .9rem;font-weight:600;color:var(--ink)}
+.tab{padding:.5rem .9rem;border-radius:999px;font-weight:700;font-size:.9rem;border:1px solid var(--line);color:var(--ink)}
+.tab.on{background:var(--em);color:#ffffff;border-color:var(--em)}
 .ar{font-family:'Amiri',serif;font-size:1.6rem;line-height:2.2;direction:rtl;text-align:right}
 .bar{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar>div{height:100%;transition:width .6s}
 .msg{white-space:pre-wrap;padding:.6rem .85rem;border-radius:.9rem;max-width:88%}
-.me{background:var(--em);color:var(--bg);margin-left:auto}.ai{background:var(--emsoft)}
+.me{background:var(--em);color:#ffffff;margin-left:auto}.ai{background:#B2DAE4;color:#005BB3}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .ai{background:#123b63;color:#B2DAE4}
+}
 .hide{display:none}
 </style>
 </head>
 <body>
 <div class="max-w-4xl mx-auto px-4 py-6">
 <header class="mb-5">
-  <p class="text-xs font-bold tracking-widest em">🕌 11.11 · 12.12 · 10.10</p>
   <h1 class="text-3xl font-extrabold">QawamCheck</h1>
   <p class="mute">Asisten Anti-Israf & Simulasi Promo Tanggal Kembar. Cek dulu sebelum checkout: apakah ini kebutuhan, atau sekadar dorongan?</p>
 </header>
 <nav class="flex gap-2 flex-wrap mb-4" id="tabs">
-  <button class="tab on" data-t="sim">🧮 Cek Checkout</button>
-  <button class="tab" data-t="ai">💬 Konsultan AI</button>
-  <button class="tab" data-t="exp">📚 Eksplorasi</button>
+  <button class="tab on" data-t="sim">Cek Checkout</button>
+  <button class="tab" data-t="ai">Konsultan AI</button>
+  <button class="tab" data-t="exp">Eksplorasi</button>
 </nav>
 
 <!-- SIMULATOR -->
@@ -69,32 +101,29 @@ label{font-size:.78rem;font-weight:600;color:var(--mute);display:block;margin-bo
     <button class="btn w-full" id="go">Hitung Indeks Israf</button>
   </div>
   <div id="res" class="card hide space-y-3"></div>
-  <div id="ph" class="card mute flex items-center justify-center text-center">Isi data di kiri, lalu tekan <b class="mx-1">Hitung</b> untuk melihat zona Qawam-mu.</div>
+  <div id="ph" class="card mute flex items-center justify-center text-center"><p>Isi data di kiri, lalu tekan <b>"Hitung Indeks Israf"</b> untuk melihat zona Qawam Anda.</p></div>
 </section>
 
 <!-- AI -->
 <section id="ai" class="hide">
   <div class="card">
-    <h2 class="font-extrabold text-lg">Ustadz & Perencana Keuangan Virtual</h2>
-    <p class="mute text-sm mb-3">Ceritakan barang yang ingin kamu beli. Aku bantu uji: dharuriyyat, hajiyyat, atau tahsiniyyat/FOMO. Tanpa menghakimi.</p>
+    <h2 class="font-extrabold text-lg">Islamic Financial Planner Virtual</h2>
+    <p class="mute text-sm mb-3">Ceritakan barang yang ingin kamu beli. Aku bantu uji prioritas kebutuhannya (dharuriyyat, hajiyyat, atau tahsiniyyat/FOMO) secara objektif dan tanpa menghakimi.</p>
     <div id="chat" class="space-y-2 h-80 overflow-y-auto p-1"></div>
     <p id="src" class="text-xs mute mt-1"></p>
-    <div class="flex gap-2 mt-2"><input id="q" placeholder="mis. Aku mau beli skincare 3 botol karena diskon 12.12…"><button class="btn" id="send">Kirim</button></div>
+    <div class="flex gap-2 mt-2"><input id="q" placeholder="mis: Aku mau beli iPhone Burgundy karena diskon 12.12"><button class="btn" id="send">Kirim</button></div>
   </div>
 </section>
 
 <!-- EXPLORE -->
 <section id="exp" class="hide space-y-6">
-  <div><h2 class="font-extrabold text-xl mb-2">🪤 Peta Jebakan Promo</h2><div id="traps" class="grid sm:grid-cols-2 gap-3"></div></div>
-  <div><h2 class="font-extrabold text-xl mb-2">📖 Kamus Konsumsi Islam</h2>
+  <div><h2 class="font-extrabold text-xl mb-2">Peta Jebakan Promo</h2><div id="traps" class="grid sm:grid-cols-2 gap-3"></div></div>
+  <div><h2 class="font-extrabold text-xl mb-2">Kamus Konsumsi Islam</h2>
     <div class="grid sm:grid-cols-4 gap-3 mb-3" id="terms"></div>
     <div id="dalil" class="space-y-3"></div></div>
-  <div><h2 class="font-extrabold text-xl mb-2">🎓 Studi Kasus Mahasiswa</h2><div id="cases" class="grid md:grid-cols-3 gap-3"></div></div>
+  <div><h2 class="font-extrabold text-xl mb-2">Studi Kasus Mahasiswa</h2><div id="cases" class="grid md:grid-cols-3 gap-3"></div></div>
 </section>
 
-<footer class="mt-10 pt-4 text-xs mute" style="border-top:1px solid var(--line)">
-  Diadaptasi dari Kajian Kepustakaan: <i>Perilaku Belanja Spontan pada Promo Tanggal Kembar, Ditinjau dari Konsep Israf</i> — Farel Aldiansyah (Teknik Industri, Universitas Andalas, 2026). Indeks ini alat bantu refleksi, bukan penetapan hukum atas setiap transaksi.
-</footer>
 </div>
 
 <script>
@@ -117,7 +146,7 @@ function calc(){
   return {name:v('nm')||'barang ini',cat:v('cat'),np,pp,al,pct,later,need,score,zone,ind:[i1,i2,i3,i4],
     save:Math.max(0,np-pp),plan:v('plan')==='1',own:$('#own').checked,gengsi:$('#gengsi').checked,urg:$('#urg').checked,use:+v('use')};
 }
-const Z=[{n:'Zona Qawam (Wajar)',c:'--em',s:'--emsoft',i:'✅'},{n:'Zona Waspada Impulse Buying',c:'--amb',s:'--ambsoft',i:'⚠️'},{n:'Zona Israf / Tabdzir',c:'--cor',s:'--corsoft',i:'🚨'}];
+const Z=[{n:'Zona Qawam (Wajar)',c:'--em',s:'--emsoft'},{n:'Zona Waspada Impulse Buying',c:'--amb',s:'--ambsoft'},{n:'Zona Israf / Tabdzir',c:'--cor',s:'--corsoft'}];
 const IND=[
  ['Di luar kebutuhan / tanpa manfaat sepadan','HR. At-Tirmidzi: meninggalkan hal yang tidak bermanfaat'],
  ['Barang tidak/jarang dipakai, menumpuk atau terbuang','QS. Al-Isra’ [17]: 26–27'],
@@ -129,44 +158,61 @@ function render(){
   const left=r.al-r.pp, pc=Math.min(100,r.pct);
   const illusion=r.save>0?`Diskon ${rp(r.save)} <b>${r.need==='d'||r.plan?'membantu efisiensi':'bukan penghematan'}</b>. ${r.need==='d'||r.plan?'Barang ini memang dibutuhkan/direncanakan.':`Jika tidak dibutuhkan, kamu bukan hemat ${rp(r.save)}, melainkan <b>mengeluarkan ${rp(r.pp)}</b> untuk barang yang tidak direncanakan.`}`:'Tidak ada selisih diskon yang dihitung.';
   $('#res').innerHTML=`
-   <div class="rounded-xl p-4" style="background:var(${z.s})"><div class="text-sm font-bold" style="color:var(${z.c})">${z.i} ${z.n}</div>
+   <div class="rounded-xl p-4" style="background:var(${z.s})"><div class="text-sm font-bold" style="color:var(${z.c})">${z.n}</div>
    <div class="text-5xl font-extrabold" style="color:var(${z.c})">${r.score}%</div><div class="text-xs mute">Indeks Israf (0–100%)</div>
-   <div class="bar mt-2" style="background:rgba(0,0,0,.12)"><div style="width:${r.score}%;background:var(${z.c})"></div></div>
+   <div class="bar mt-2" style="background:rgba(0,91,179,.15)"><div style="width:${r.score}%;background:var(${z.c})"></div></div>
    <div class="flex justify-between text-[10px] mute mt-1"><span>Qawam &lt;35</span><span>Waspada 35–64</span><span>Israf ≥65</span></div></div>
    <div><div class="flex justify-between text-sm font-semibold"><span>Uang saku tergerus</span><span>${r.pct.toFixed(0)}%</span></div>
    <div class="bar"><div style="width:${pc}%;background:var(${r.pct>=50?'--cor':r.pct>=25?'--amb':'--em'})"></div></div>
    <p class="text-xs mute mt-1">${rp(r.pp)} dari ${rp(r.al)} · sisa ${left>=0?rp(left):'<b style="color:var(--cor)">minus '+rp(-left)+'</b>'}${r.later?' · <b>PayLater: tagihan muncul belakangan</b>':''}</p></div>
-   <p class="text-sm">💸 ${illusion}</p>
+   <p class="text-sm">${illusion}</p>
    <div class="space-y-2">${IND.map((x,k)=>{const p=r.ind[k]/25*100;return `<div><div class="flex justify-between text-xs font-semibold"><span>${k+1}. ${x[0]}</span><span>${r.ind[k]}/25</span></div><div class="bar" style="height:7px"><div style="width:${p}%;background:var(${p>=60?'--cor':p>=30?'--amb':'--em'})"></div></div><div class="text-[11px] mute">${x[1]}</div></div>`}).join('')}</div>
-   <div class="rounded-xl p-3" style="background:var(--ambsoft)"><b>⏳ Jeda Berpikir 30 detik</b><p class="text-xs mute">Lawan efek urgensi flash sale: tarik napas, buka daftar kebutuhanmu.</p>
+   <div class="rounded-xl p-3" style="background:var(--ambsoft)"><b>JEDA BERPIKIR 30 DETIK</b><p class="text-xs mute">Lawan efek urgensi flash sale: tarik napas, buka daftar kebutuhanmu.</p>
    <div class="flex gap-2 mt-2 flex-wrap"><button class="btn2" id="cd">Mulai jeda</button><button class="btn" id="ck" disabled>Tetap Checkout</button><button class="btn2" id="skip">Tunda / Batal</button></div><p id="cdm" class="text-sm mt-2"></p></div>
-   <button class="btn w-full" id="ask">💬 Minta analisis Ustadz & Perencana Keuangan</button>`;
+   <button class="btn w-full" id="ask">Minta analisis Islamic Financial Planner</button>`;
   $('#res').classList.remove('hide'); $('#ph').classList.add('hide');
   $('#cd').onclick=()=>{let t=30;$('#cd').disabled=true;$('#cdm').textContent='Jeda: '+t+' detik…';timer=setInterval(()=>{t--;if(t<=0){clearInterval(timer);$('#ck').disabled=false;$('#cdm').textContent='Jeda selesai. Masih yakin ini kebutuhan, bukan dorongan sesaat?';}else $('#cdm').textContent='Jeda: '+t+' detik…';},1000);};
-  $('#ck').onclick=()=>{$('#cdm').textContent=r.zone===0?'Silakan checkout dengan tenang. Pastikan tetap sesuai anggaran 🌿':'Kamu memilih checkout. Catat: pastikan dana makan, kos, dan kuliah tetap aman.';};
-  $('#skip').onclick=()=>{$('#cdm').textContent='Keputusan bijak. Simpan barangnya di wishlist, cek lagi 3 hari lagi 🌱';clearInterval(timer);};
+  $('#ck').onclick=()=>{$('#cdm').textContent=r.zone===0?'Silakan checkout dengan tenang. Pastikan tetap sesuai anggaran.':'Kamu memilih checkout. Catat: pastikan dana makan, kos, dan kuliah tetap aman.';};
+  $('#skip').onclick=()=>{$('#cdm').textContent='Keputusan bijak. Simpan barangnya di wishlist, cek lagi 3 hari lagi.';clearInterval(timer);};
   $('#ask').onclick=()=>{tab('ai');ask(`Tolong analisis hasil cek checkout saya: ${r.name} (${r.cat}), harga promo ${rp(r.pp)} dari normal ${rp(r.np)}, uang saku tersisa ${rp(r.al)} (${r.pct.toFixed(0)}% tergerus), bayar ${r.later?'PayLater':'tunai'}, tingkat kebutuhan ${{d:'dharuriyyat',h:'hajiyyat',t:'tahsiniyyat'}[r.need]}, ${r.plan?'sudah':'belum'} direncanakan, skor israf ${r.score}%.`,r);};
 }
 $('#go').onclick=render;
 
 // AI chat
-const SYS='Kamu adalah Ustadz & Perencana Keuangan Virtual untuk mahasiswa Indonesia. Gaya: empatik, tidak menghakimi, bahasa Indonesia luwes. Bantu uji apakah barang yang ingin dibeli saat promo tanggal kembar termasuk dharuriyyat, hajiyyat, atau tahsiniyyat/FOMO. Gabungkan psikologi konsumen (Rook 1987, Stern 1962, Cialdini 2009 tentang kelangkaan, Przybylski 2013 tentang FOMO) dan dalil: QS. Al-A’raf 31, QS. Al-Isra 26-27, QS. Al-Furqan 67 (qawam), HR. At-Tirmidzi. Ingat: promo tidak otomatis israf; israf kontekstual (kebutuhan, pemanfaatan, motif, kemampuan keuangan). Jawab maksimal 180 kata, akhiri dengan satu langkah praktis.';
+const SYS=`Kamu adalah Islamic Financial Planner Virtual yang dikhususkan bagi mahasiswa Indonesia. 
+
+PERAN & GAYA KOMUNIKASI:
+- Bersikap empatik, analitis, rasional, objektif, dan sama sekali tidak menghakimi.
+- Gunakan bahasa Indonesia yang luwes, hangat, namun tetap berbobot secara akademis dan praktis.
+- Anggap pengguna sebagai rekan diskusi yang sedang belajar mengelola keuangan, bukan objek ceramah.
+
+KERANGKA ANALISIS WAJIB:
+1. Klasifikasi Kebutuhan (Maqashid Syariah): Uji apakah barang yang dibahas termasuk dharuriyyat (kebutuhan pokok bertahan hidup & kewajiban kuliah), hajiyyat (penunjang yang menghilangkan kesulitan nyata), atau tahsiniyyat (pelengkap/keinginan estetis).
+2. Psikologi Perilaku Konsumen: Identifikasi pemicu tersembunyi di balik promo tanggal kembar menggunakan konsep perilaku impulsif (Rook 1987; Stern 1962), efek kelangkaan & batas waktu flash sale (Cialdini 2009), serta FOMO/pengaruh sosial (Przybylski dkk. 2013).
+3. Landasan Nilai Konsumsi Islam: Kaitkan secara proporsional dengan QS. Al-A'raf [7]: 31 (larangan melampaui batas/israf), QS. Al-Isra' [17]: 26-27 (larangan menyia-nyiakan harta/tabdzir), QS. Al-Furqan [25]: 67 (prinsip keseimbangan/qawam), dan HR. At-Tirmidzi (meninggalkan hal yang tidak bermanfaat).
+4. Prinsip Kontekstual: Tegaskan bahwa berburu diskon tidak otomatis israf. Jika barang memang dibutuhkan, sudah direncanakan, dimanfaatkan optimal, dan sesuai kapasitas uang saku, promo justru bentuk efisiensi (qawam). Sebaliknya, diskon pada barang yang tidak dibutuhkan bukanlah penghematan, melainkan pengeluaran baru.
+
+ATURAN FORMAT & PANJANG JAWABAN:
+- Strukturkan jawaban dalam 3 bagian singkat: (1) Evaluasi Kebutuhan & Pemicu Psikologis, (2) Tinjauan Prinsip Qawam & Rasio Anggaran, dan (3) Satu Langkah Finansial Praktis yang bisa langsung dilakukan hari ini.
+- Gunakan tanda **teks penting** (maksimal 2-3 frasa kunci per jawaban) untuk penekanan. Dilarang menggunakan format markdown lain seperti #, *, -, atau blok kode, dan dilarang menggunakan emoji apa pun.
+- Panjang jawaban maksimal 180 kata agar padat dan nyaman dibaca di layar ponsel.`;
 let hist=[];
-function bubble(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;$('#chat').appendChild(d);$('#chat').scrollTop=1e9;return d;}
+const fmt=t=>t.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function bubble(t,c){const d=document.createElement('div');d.className='msg '+c;d.innerHTML=fmt(t);$('#chat').appendChild(d);$('#chat').scrollTop=1e9;return d;}
 function local(text,r){
   const t=text.toLowerCase(), has=a=>a.some(w=>t.includes(w));
   let need=r?r.need:(has(['makan','beras','sewa','kos ','obat','kuota','listrik','ukt'])?'d':has(['buku','alat tulis','praktikum','charger','laptop','sepatu kuliah','kabel','jas lab'])?'h':'t');
   const lv={d:'dharuriyyat (kebutuhan pokok)',h:'hajiyyat (penunjang)',t:'tahsiniyyat (pelengkap/keinginan)'}[need];
   const fomo=r?r.gengsi||r.urg:has(['teman','viral','tren','fomo','kehabisan','flash','hitung mundur','takut']);
   const later=r?r.later:has(['paylater','cicil','kredit','utang']);
-  let o=r&&r.zone===0?`Kabar baik: ${r.name} masuk ${Z[0].n} (${r.score}%). Ini sejalan dengan qawam (QS. Al-Furqan: 67) selama anggaran tetap aman.\n\n`:`Terima kasih sudah mau mengeceknya dulu, itu sudah langkah baik 🌿 Dari ceritamu, barang ini tampak ${lv}.\n\n`;
+  let o=r&&r.zone===0?`Kabar baik: ${r.name} masuk **${Z[0].n}** (${r.score}%). Ini sejalan dengan prinsip qawam (QS. Al-Furqan: 67) selama anggaran tetap aman.\n\n`:`Terima kasih sudah mengeceknya terlebih dahulu. Dari ceritamu, barang ini tampak tergolong **${lv}**.\n\n`;
   if(need==='d')o+='Kebutuhan pokok boleh dipenuhi, apalagi saat harga lebih murah. Bandingkan harga normal yang terpercaya dan beli sesuai jumlah yang terpakai.';
-  else if(need==='h')o+='Barang penunjang bisa rasional bila sudah direncanakan. Cek: apakah benar-benar mengurangi kesulitan kuliahmu, dan apakah yang lama sudah tidak layak?';
+  else if(need==='h')o+='Barang penunjang bisa rasional bila sudah direncanakan. Cek kembali apakah benar-benar mengurangi kesulitan kuliahmu dan apakah yang lama sudah tidak layak.';
   else o+='Tahsiniyyat tidak otomatis salah, tetapi tidak boleh mengalahkan kebutuhan yang lebih mendasar (makan, kos, kuliah). Diskon hanya mengurangi harga; ia tidak membuktikan barang itu dibutuhkan (Rook, 1987).';
-  if(fomo)o+='\n\nAda aroma FOMO/urgensi. Menurut Cialdini (2009), kelangkaan membuat peluang terasa lebih berharga, dan Przybylski dkk. (2013) menjelaskan takut tertinggal. QS. Al-A’raf: 31 mengingatkan: jangan berlebihan, karena Allah tidak menyukai orang yang berlebih-lebihan.';
-  if(later)o+='\n\nPayLater menunda rasa sakit, bukan menghapusnya. Ukur dari kemampuan melunasi, bukan kemudahan transaksi.';
-  if(r&&r.zone>0)o+=`\n\nSkor ${r.score}% (${Z[r.zone].n}); ${r.own?'barang serupa masih ada, ':''}${r.pct>=25?'uang saku tergerus '+r.pct.toFixed(0)+'%.':'cek lagi pemanfaatannya.'} Hadis At-Tirmidzi: tanda baik keislaman ialah meninggalkan yang tidak bermanfaat bagimu.`;
-  return o+'\n\n👉 Langkah praktis: taruh di wishlist, tunggu 24 jam, lalu beli hanya jika masih masuk daftar kebutuhan & anggaran.';
+  if(fomo)o+='\n\nTerlihat ada pemicu FOMO atau urgensi waktu. Menurut Cialdini (2009), kelangkaan membuat peluang terasa lebih berharga, dan Przybylski dkk. (2013) menjelaskan dorongan takut tertinggal. QS. Al-A’raf: 31 mengingatkan agar tidak melampaui batas wajar.';
+  if(later)o+='\n\nPayLater hanya menunda beban bayar, bukan menghapusnya. Ukur keputusan dari kapasitas melunasi, bukan kemudahan transaksi.';
+  if(r&&r.zone>0)o+=`\n\nSkor ${r.score}% (${Z[r.zone].n}); ${r.own?'barang serupa masih ada, ':''}${r.pct>=25?'uang saku tergerus '+r.pct.toFixed(0)+'%.':'tinjau ulang pemanfaatannya.'} Hadis At-Tirmidzi menekankan pentingnya meninggalkan hal yang tidak bermanfaat.`;
+  return o+'\n\n**Langkah praktis:** masukkan ke wishlist, beri jeda 24 jam, lalu beli hanya jika masih masuk daftar kebutuhan dan anggaran.';
 }
 async function ask(text,r){
   bubble(text,'me'); hist.push({role:'user',content:text}); const b=bubble('Berpikir…','ai'); let out,src;
@@ -175,34 +221,35 @@ async function ask(text,r){
     const res=await fetch('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},signal:c.signal,body:JSON.stringify({messages:[{role:'system',content:SYS},...hist.slice(-8)],model:'openai'})});
     clearTimeout(to); if(!res.ok) throw 0; out=(await res.text()).trim(); if(!out) throw 0; src='Dijawab oleh AI (Pollinations.ai)';
   }catch(e){ out=local(text,r); src='Mode offline: analisis berbasis aturan lokal (layanan AI tidak terjangkau dari jaringan/halaman ini)'; }
-  b.textContent=out; hist.push({role:'assistant',content:out}); $('#src').textContent=src; $('#chat').scrollTop=1e9;
+  b.innerHTML=fmt(out); hist.push({role:'assistant',content:out}); $('#src').textContent=src; $('#chat').scrollTop=1e9;
 }
 function send(){const v=$('#q').value.trim(); if(!v)return; $('#q').value=''; ask(v,null);}
 $('#send').onclick=send; $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')send();});
-bubble('Assalamualaikum! Ceritakan barang yang ingin kamu beli saat promo 11.11/12.12. Aku bantu cek apakah itu kebutuhan atau dorongan sesaat.','ai');
+bubble('Assalamualaikum! Ceritakan barang yang ingin kamu beli saat promo tanggal kembar. Aku bantu tinjau apakah itu kebutuhan atau sekadar dorongan sesaat.','ai');
 
 // Explore
 const traps=[
-['🧠 Kontrol diri & motivasi hedonik','Rook 1987; Baumeister 2002','Belanja jadi hiburan atau “hadiah” setelah lelah kuliah; dorongan sesaat mengalahkan anggaran.','Beri jeda 24 jam; tetapkan anggaran “senang-senang” bulanan yang jelas.'],
-['🏷️ Persepsi hemat palsu','Diskon, voucher, gratis ongkir','Barang Rp100.000 diskon 50% tetap mengeluarkan Rp50.000. Jika tidak dibutuhkan, itu bukan hemat.','Tanya: “Kalau harganya normal, apakah aku tetap beli?”'],
-['⏱️ Kelangkaan & batas waktu','Cialdini 2009','Hitung mundur dan stok terbatas membuat peluang terasa lebih bernilai dan mempersempit waktu menimbang.','Siapkan daftar kebutuhan sebelum promo; abaikan timer di aplikasi.'],
-['👥 FOMO & pengaruh sosial','Przybylski dkk. 2013','Takut kehabisan diskon atau tertinggal tren teman dan konten influencer; motif bergeser dari butuh ke gengsi.','Kurangi notifikasi promo; unfollow akun yang memicu belanja.'],
-['⚡ Kemudahan teknologi & PayLater','Checkout cepat, bayar tertunda','Data tersimpan, beli sekali tap, dan cicilan membuat pengeluaran terasa ringan, dampaknya muncul belakangan.','Hapus data kartu tersimpan; hindari PayLater untuk barang tahsiniyyat.']];
-$('#traps').innerHTML=traps.map(t=>`<details class="card"><summary class="font-bold cursor-pointer">${t[0]}</summary><p class="text-xs em mt-1">${t[1]}</p><p class="text-sm mt-2">${t[2]}</p><p class="text-sm mt-2 p-2 rounded-lg" style="background:var(--emsoft)">🛡️ <b>Lawan:</b> ${t[3]}</p></details>`).join('');
-const terms=[['Israf','Melampaui batas wajar, bahkan pada barang halal.','--amb'],['Tabdzir','Membelanjakan/menyia-nyiakan harta pada hal yang tidak semestinya.','--cor'],['Iqtar','Terlalu menahan harta, kikir.','--mute'],['Qawam','Sikap pertengahan: tidak berlebihan, tidak kikir.','--em']];
+['Kontrol diri & motivasi hedonik','Rook 1987; Baumeister 2002','Belanja jadi hiburan atau “hadiah” setelah lelah kuliah; dorongan sesaat mengalahkan anggaran.','Beri jeda 24 jam; tetapkan anggaran “senang-senang” bulanan yang jelas.'],
+['Persepsi hemat palsu','Diskon, voucher, gratis ongkir','Barang Rp100.000 diskon 50% tetap mengeluarkan Rp50.000. Jika tidak dibutuhkan, itu bukan hemat.','Tanya: “Kalau harganya normal, apakah aku tetap beli?”'],
+['Kelangkaan & batas waktu','Cialdini 2009','Hitung mundur dan stok terbatas membuat peluang terasa lebih bernilai dan mempersempit waktu menimbang.','Siapkan daftar kebutuhan sebelum promo; abaikan timer di aplikasi.'],
+['FOMO & pengaruh sosial','Przybylski dkk. 2013','Takut kehabisan diskon atau tertinggal tren teman dan konten influencer; motif bergeser dari butuh ke gengsi.','Kurangi notifikasi promo; unfollow akun yang memicu belanja.'],
+['Kemudahan teknologi & PayLater','Checkout cepat, bayar tertunda','Data tersimpan, beli sekali tap, dan cicilan membuat pengeluaran terasa ringan, dampaknya muncul belakangan.','Hapus data kartu tersimpan; hindari PayLater untuk barang tahsiniyyat.']];
+$('#traps').innerHTML=traps.map(t=>`<details class="card"><summary class="font-bold cursor-pointer">${t[0]}</summary><p class="text-xs em mt-1">${t[1]}</p><p class="text-sm mt-2">${t[2]}</p><p class="text-sm mt-2 p-2 rounded-lg" style="background:var(--emsoft)"><b>Lawan:</b> ${t[3]}</p></details>`).join('');
+const terms=[['Israf','Melampaui batas wajar, bahkan pada barang halal.','--amb'],['Tabdzir','Membelanjakan/menyia-nyiakan harta pada hal yang tidak semestinya.','--cor'],['Iqtar','Terlalu menahan harta, kikir.','--ink'],['Qawam','Sikap pertengahan: tidak berlebihan, tidak kikir.','--em']];
 $('#terms').innerHTML=terms.map(t=>`<div class="card" style="border-top:4px solid var(${t[2]})"><b>${t[0]}</b><p class="text-xs mute mt-1">${t[1]}</p></div>`).join('')+`<div class="card sm:col-span-4 text-sm"><b>Tingkat kebutuhan:</b> <b class="em">Dharuriyyat</b> (pokok, penunjang hidup & kewajiban) → <b class="em">Hajiyyat</b> (penunjang, menghilangkan kesulitan) → <b class="em">Tahsiniyyat</b> (pelengkap, tidak boleh mengalahkan yang lebih mendasar).</div>`;
 const dalil=[
 ['QS. Al-A’raf [7]: 31','يَا بَنِي آدَمَ خُذُوا زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍ وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا ۚ إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ','“Makan dan minumlah, tetapi jangan berlebihan. Sungguh, Allah tidak menyukai orang yang berlebih-lebihan.”','Menikmati yang halal boleh; membeli berulang tanpa manfaat sepadan atau demi gengsi perlu dihindari.'],
 ['QS. Al-Isra’ [17]: 26–27','وَآتِ ذَا الْقُرْبَىٰ حَقَّهُ وَالْمِسْكِينَ وَابْنَ السَّبِيلِ وَلَا تُبَذِّرْ تَبْذِيرًا ۝ إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ','“Janganlah menghambur-hamburkan hartamu secara boros. Sesungguhnya para pemboros itu saudara-saudara setan.”','Harta punya prioritas. Menghabiskan uang saku untuk barang tak terpakai mengurangi kemampuan memenuhi makan, kos, dan kuliah.'],
 ['QS. Al-Furqan [25]: 67','وَالَّذِينَ إِذَا أَنفَقُوا لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا','“Apabila berinfak tidak berlebihan dan tidak (pula) kikir; (infak mereka) pertengahan antara keduanya.”','Promo boleh dipakai jika barang diperlukan, harga benar-benar lebih baik, dan sesuai anggaran.'],
 ['HR. At-Tirmidzi','مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ','“Di antara tanda baiknya keislaman seseorang adalah meninggalkan sesuatu yang tidak bermanfaat baginya.”','Barang yang dibeli semata karena diskon, bukan karena dibutuhkan, termasuk hal yang tak bermanfaat.']];
-$('#dalil').innerHTML=dalil.map(d=>`<div class="card"><p class="text-xs font-bold em">${d[0]}</p><p class="ar">${d[1]}</p><p class="text-sm italic">${d[2]}</p><p class="text-sm mt-2">🛍️ <b>Konteks belanja:</b> ${d[3]}</p></div>`).join('');
+$('#dalil').innerHTML=dalil.map(d=>`<div class="card"><p class="text-xs font-bold em">${d[0]}</p><p class="ar">${d[1]}</p><p class="text-sm italic">${d[2]}</p><p class="text-sm mt-2"><b>Konteks belanja:</b> ${d[3]}</p></div>`).join('');
 const cases=[
-['🔧 Alat praktikum','Perlengkapan kuliah sudah di daftar kebutuhan dan sesuai anggaran: tidak menunjukkan indikator israf.',{nm:'Perlengkapan praktikum',cat:'Perlengkapan kuliah',np:150000,pp:120000,al:1500000,pay:'cash',need:'h',plan:'1',use:'0',own:0,gengsi:0,urg:0}],
-['👕 Baju karena voucher','Beberapa pakaian tambahan sementara yang ada masih cukup: berpotensi israf, terutama jika berulang.',{nm:'3 baju voucher',cat:'Pakaian & fesyen',np:540000,pp:360000,al:1200000,pay:'cash',need:'t',plan:'0',use:'2',own:1,gengsi:0,urg:1}],
-['📱 Barang tren via PayLater','Tren + bayar tertunda sampai mengganggu biaya makan, sebagian tak dipakai: memenuhi beberapa indikator sekaligus.',{nm:'Gawai tren',cat:'Aksesori & gawai',np:1200000,pp:900000,al:800000,pay:'later',need:'t',plan:'0',use:'2',own:1,gengsi:1,urg:1}]];
+['Alat praktikum','Perlengkapan kuliah sudah di daftar kebutuhan dan sesuai anggaran: tidak menunjukkan indikator israf.',{nm:'Perlengkapan praktikum',cat:'Perlengkapan kuliah',np:150000,pp:120000,al:1500000,pay:'cash',need:'h',plan:'1',use:'0',own:0,gengsi:0,urg:0}],
+['Baju karena voucher','Beberapa pakaian tambahan sementara yang ada masih cukup: berpotensi israf, terutama jika berulang.',{nm:'3 baju voucher',cat:'Pakaian & fesyen',np:540000,pp:360000,al:1200000,pay:'cash',need:'t',plan:'0',use:'2',own:1,gengsi:0,urg:1}],
+['Barang tren via PayLater','Tren + bayar tertunda sampai mengganggu biaya makan, sebagian tak dipakai: memenuhi beberapa indikator sekaligus.',{nm:'Gawai tren',cat:'Aksesori & gawai',np:1200000,pp:900000,al:800000,pay:'later',need:'t',plan:'0',use:'2',own:1,gengsi:1,urg:1}]];
 $('#cases').innerHTML=cases.map((c,i)=>`<div class="card flex flex-col"><b>${c[0]}</b><p class="text-sm mute my-2 flex-1">${c[1]}</p><button class="btn2" data-c="${i}">Muat ke simulator</button><p class="text-[10px] mute mt-2">Ilustrasi analitis penulis, bukan data responden.</p></div>`).join('');
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const d=cases[b.dataset.c][2];Object.keys(d).forEach(k=>{const e=$('#'+k);if(e.type==='checkbox')e.checked=!!d[k];else e.value=d[k];});tab('sim');render();scrollTo({top:0,behavior:'smooth'});});
 </script>
 </body>
 </html>
+```[cite: 1, 2]
