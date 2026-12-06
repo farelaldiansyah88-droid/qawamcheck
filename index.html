@@ -3,68 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>QawamCheck: Asisten Anti-Israf & Simulasi Promo Tanggal Kembar</title>
+<title>QawamCheck AI: Asisten Anti-Israf & Simulasi Promo Tanggal Kembar</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <style>
-:root{
-  /* Palet Ocean Ruby Radiance: #029456, #005BB3, #B2DAE4, #F86A38, #D8226C */
-  --bg:#f2f8fa;
-  --card:#ffffff;
-  --ink:#005BB3;
-  --mute:#3d77af;
-  --line:#B2DAE4;
-  --em:#029456;
-  --emsoft:#d6f0e5;
-  --amb:#F86A38;
-  --ambsoft:#fee5dc;
-  --cor:#D8226C;
-  --corsoft:#f9dce8;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px)
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#061a2e;
-    --card:#0b2847;
-    --ink:#B2DAE4;
-    --mute:#7eb4cf;
-    --line:#16426e;
-    --em:#029456;
-    --emsoft:#083825;
-    --amb:#F86A38;
-    --ambsoft:#471d0e;
-    --cor:#D8226C;
-    --corsoft:#450b23
-  }
-}
+:root{--bg:#faf5e9;--card:#fffdf7;--ink:#1f2a24;--mute:#5d6b62;--line:#e6dcc3;--em:#047857;--emsoft:#d9f2e6;--amb:#b45309;--ambsoft:#fdecc8;--cor:#c2410c;--corsoft:#fde0d3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a15;--card:#18251e;--ink:#eaf2ec;--mute:#9db1a5;--line:#2b3d33;--em:#34d399;--emsoft:#15382b;--amb:#fbbf24;--ambsoft:#3d2f10;--cor:#fb923c;--corsoft:#43200f}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.1rem}
 .mute{color:var(--mute)}.em{color:var(--em)}
 input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem;width:100%;color:var(--ink)}
 label{font-size:.78rem;font-weight:600;color:var(--mute);display:block;margin-bottom:.2rem}
-.btn{background:var(--em);color:#ffffff;font-weight:700;border-radius:.7rem;padding:.6rem 1rem}
+.btn{background:var(--em);color:var(--bg);font-weight:700;border-radius:.7rem;padding:.6rem 1rem}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-.btn2{border:1px solid var(--line);border-radius:.7rem;padding:.55rem .9rem;font-weight:600;color:var(--ink)}
-.tab{padding:.5rem .9rem;border-radius:999px;font-weight:700;font-size:.9rem;border:1px solid var(--line);color:var(--ink)}
-.tab.on{background:var(--em);color:#ffffff;border-color:var(--em)}
+.btn2{border:1px solid var(--line);border-radius:.7rem;padding:.55rem .9rem;font-weight:600}
+.tab{padding:.5rem .9rem;border-radius:999px;font-weight:700;font-size:.9rem;border:1px solid var(--line)}
+.tab.on{background:var(--em);color:var(--bg);border-color:var(--em)}
 .ar{font-family:'Amiri',serif;font-size:1.6rem;line-height:2.2;direction:rtl;text-align:right}
 .bar{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar>div{height:100%;transition:width .6s}
 .msg{white-space:pre-wrap;padding:.6rem .85rem;border-radius:.9rem;max-width:88%}
-.me{background:var(--em);color:#ffffff;margin-left:auto}.ai{background:#B2DAE4;color:#005BB3}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .ai{background:#123b63;color:#B2DAE4}
-}
+.me{background:var(--em);color:var(--bg);margin-left:auto}.ai{background:var(--emsoft)}
 .hide{display:none}
 </style>
 </head>
 <body>
 <div class="max-w-4xl mx-auto px-4 py-6">
 <header class="mb-5">
-  <h1 class="text-3xl font-extrabold">QawamCheck</h1>
+  <h1 class="text-3xl font-extrabold">QawamCheck AI</h1>
   <p class="mute">Asisten Anti-Israf & Simulasi Promo Tanggal Kembar. Cek dulu sebelum checkout: apakah ini kebutuhan, atau sekadar dorongan?</p>
 </header>
 <nav class="flex gap-2 flex-wrap mb-4" id="tabs">
@@ -160,7 +127,7 @@ function render(){
   $('#res').innerHTML=`
    <div class="rounded-xl p-4" style="background:var(${z.s})"><div class="text-sm font-bold" style="color:var(${z.c})">${z.n}</div>
    <div class="text-5xl font-extrabold" style="color:var(${z.c})">${r.score}%</div><div class="text-xs mute">Indeks Israf (0–100%)</div>
-   <div class="bar mt-2" style="background:rgba(0,91,179,.15)"><div style="width:${r.score}%;background:var(${z.c})"></div></div>
+   <div class="bar mt-2" style="background:rgba(0,0,0,.12)"><div style="width:${r.score}%;background:var(${z.c})"></div></div>
    <div class="flex justify-between text-[10px] mute mt-1"><span>Qawam &lt;35</span><span>Waspada 35–64</span><span>Israf ≥65</span></div></div>
    <div><div class="flex justify-between text-sm font-semibold"><span>Uang saku tergerus</span><span>${r.pct.toFixed(0)}%</span></div>
    <div class="bar"><div style="width:${pc}%;background:var(${r.pct>=50?'--cor':r.pct>=25?'--amb':'--em'})"></div></div>
@@ -235,7 +202,7 @@ const traps=[
 ['FOMO & pengaruh sosial','Przybylski dkk. 2013','Takut kehabisan diskon atau tertinggal tren teman dan konten influencer; motif bergeser dari butuh ke gengsi.','Kurangi notifikasi promo; unfollow akun yang memicu belanja.'],
 ['Kemudahan teknologi & PayLater','Checkout cepat, bayar tertunda','Data tersimpan, beli sekali tap, dan cicilan membuat pengeluaran terasa ringan, dampaknya muncul belakangan.','Hapus data kartu tersimpan; hindari PayLater untuk barang tahsiniyyat.']];
 $('#traps').innerHTML=traps.map(t=>`<details class="card"><summary class="font-bold cursor-pointer">${t[0]}</summary><p class="text-xs em mt-1">${t[1]}</p><p class="text-sm mt-2">${t[2]}</p><p class="text-sm mt-2 p-2 rounded-lg" style="background:var(--emsoft)"><b>Lawan:</b> ${t[3]}</p></details>`).join('');
-const terms=[['Israf','Melampaui batas wajar, bahkan pada barang halal.','--amb'],['Tabdzir','Membelanjakan/menyia-nyiakan harta pada hal yang tidak semestinya.','--cor'],['Iqtar','Terlalu menahan harta, kikir.','--ink'],['Qawam','Sikap pertengahan: tidak berlebihan, tidak kikir.','--em']];
+const terms=[['Israf','Melampaui batas wajar, bahkan pada barang halal.','--amb'],['Tabdzir','Membelanjakan/menyia-nyiakan harta pada hal yang tidak semestinya.','--cor'],['Iqtar','Terlalu menahan harta, kikir.','--mute'],['Qawam','Sikap pertengahan: tidak berlebihan, tidak kikir.','--em']];
 $('#terms').innerHTML=terms.map(t=>`<div class="card" style="border-top:4px solid var(${t[2]})"><b>${t[0]}</b><p class="text-xs mute mt-1">${t[1]}</p></div>`).join('')+`<div class="card sm:col-span-4 text-sm"><b>Tingkat kebutuhan:</b> <b class="em">Dharuriyyat</b> (pokok, penunjang hidup & kewajiban) → <b class="em">Hajiyyat</b> (penunjang, menghilangkan kesulitan) → <b class="em">Tahsiniyyat</b> (pelengkap, tidak boleh mengalahkan yang lebih mendasar).</div>`;
 const dalil=[
 ['QS. Al-A’raf [7]: 31','يَا بَنِي آدَمَ خُذُوا زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍ وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا ۚ إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ','“Makan dan minumlah, tetapi jangan berlebihan. Sungguh, Allah tidak menyukai orang yang berlebih-lebihan.”','Menikmati yang halal boleh; membeli berulang tanpa manfaat sepadan atau demi gengsi perlu dihindari.'],
@@ -252,4 +219,3 @@ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const d=cases[b.
 </script>
 </body>
 </html>
-```[cite: 1, 2]
