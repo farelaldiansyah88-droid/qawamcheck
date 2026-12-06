@@ -8,12 +8,12 @@
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <style>
 :root{
-  /* Palet Ocean Ruby Radiance: #029456, #005BB3, #B2DAE4, #F86A38, #D8226C */
-  --bg:#f2f8fa;
+  /* Palet Baru: Warm Alabaster & Qawam Emerald */
+  --bg:#F8FAF9;
   --card:#ffffff;
-  --ink:#005BB3;
-  --mute:#3d77af;
-  --line:#B2DAE4;
+  --ink:#0F2942;
+  --mute:#526D82;
+  --line:#DCE5E2;
   --em:#029456;
   --emsoft:#d6f0e5;
   --amb:#F86A38;
@@ -26,11 +26,11 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#061a2e;
-    --card:#0b2847;
-    --ink:#B2DAE4;
-    --mute:#7eb4cf;
-    --line:#16426e;
+    --bg:#0b1914;
+    --card:#12261f;
+    --ink:#e6f2ed;
+    --mute:#93b5a7;
+    --line:#1f4034;
     --em:#029456;
     --emsoft:#083825;
     --amb:#F86A38;
@@ -54,9 +54,9 @@ label{font-size:.78rem;font-weight:600;color:var(--mute);display:block;margin-bo
 .bar{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar>div{height:100%;transition:width .6s}
 .msg{white-space:pre-wrap;padding:.6rem .85rem;border-radius:.9rem;max-width:88%}
-.me{background:var(--em);color:#ffffff;margin-left:auto}.ai{background:#B2DAE4;color:#005BB3}
+.me{background:var(--em);color:#ffffff;margin-left:auto}.ai{background:#EBF3F0;color:#0F2942}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .ai{background:#123b63;color:#B2DAE4}
+  :root:not([data-theme="light"]) .ai{background:#183329;color:#e6f2ed}
 }
 .hide{display:none}
 </style>
@@ -160,7 +160,7 @@ function render(){
   $('#res').innerHTML=`
    <div class="rounded-xl p-4" style="background:var(${z.s})"><div class="text-sm font-bold" style="color:var(${z.c})">${z.n}</div>
    <div class="text-5xl font-extrabold" style="color:var(${z.c})">${r.score}%</div><div class="text-xs mute">Indeks Israf (0–100%)</div>
-   <div class="bar mt-2" style="background:rgba(0,91,179,.15)"><div style="width:${r.score}%;background:var(${z.c})"></div></div>
+   <div class="bar mt-2" style="background:rgba(15,41,66,.12)"><div style="width:${r.score}%;background:var(${z.c})"></div></div>
    <div class="flex justify-between text-[10px] mute mt-1"><span>Qawam &lt;35</span><span>Waspada 35–64</span><span>Israf ≥65</span></div></div>
    <div><div class="flex justify-between text-sm font-semibold"><span>Uang saku tergerus</span><span>${r.pct.toFixed(0)}%</span></div>
    <div class="bar"><div style="width:${pc}%;background:var(${r.pct>=50?'--cor':r.pct>=25?'--amb':'--em'})"></div></div>
@@ -205,14 +205,26 @@ function local(text,r){
   const lv={d:'dharuriyyat (kebutuhan pokok)',h:'hajiyyat (penunjang)',t:'tahsiniyyat (pelengkap/keinginan)'}[need];
   const fomo=r?r.gengsi||r.urg:has(['teman','viral','tren','fomo','kehabisan','flash','hitung mundur','takut']);
   const later=r?r.later:has(['paylater','cicil','kredit','utang']);
-  let o=r&&r.zone===0?`Kabar baik: ${r.name} masuk **${Z[0].n}** (${r.score}%). Ini sejalan dengan prinsip qawam (QS. Al-Furqan: 67) selama anggaran tetap aman.\n\n`:`Terima kasih sudah mengeceknya terlebih dahulu. Dari ceritamu, barang ini tampak tergolong **${lv}**.\n\n`;
+  let o=r&&r.zone===0?`Kabar baik: ${r.name} masuk **${Z[0].n}** (${r.score}%). Ini sejalan dengan prinsip qawam (QS. Al-Furqan: 67) selama anggaran tetap aman.
+
+`:`Terima kasih sudah mengeceknya terlebih dahulu. Dari ceritamu, barang ini tampak tergolong **${lv}**.
+
+`;
   if(need==='d')o+='Kebutuhan pokok boleh dipenuhi, apalagi saat harga lebih murah. Bandingkan harga normal yang terpercaya dan beli sesuai jumlah yang terpakai.';
   else if(need==='h')o+='Barang penunjang bisa rasional bila sudah direncanakan. Cek kembali apakah benar-benar mengurangi kesulitan kuliahmu dan apakah yang lama sudah tidak layak.';
   else o+='Tahsiniyyat tidak otomatis salah, tetapi tidak boleh mengalahkan kebutuhan yang lebih mendasar (makan, kos, kuliah). Diskon hanya mengurangi harga; ia tidak membuktikan barang itu dibutuhkan (Rook, 1987).';
-  if(fomo)o+='\n\nTerlihat ada pemicu FOMO atau urgensi waktu. Menurut Cialdini (2009), kelangkaan membuat peluang terasa lebih berharga, dan Przybylski dkk. (2013) menjelaskan dorongan takut tertinggal. QS. Al-A’raf: 31 mengingatkan agar tidak melampaui batas wajar.';
-  if(later)o+='\n\nPayLater hanya menunda beban bayar, bukan menghapusnya. Ukur keputusan dari kapasitas melunasi, bukan kemudahan transaksi.';
-  if(r&&r.zone>0)o+=`\n\nSkor ${r.score}% (${Z[r.zone].n}); ${r.own?'barang serupa masih ada, ':''}${r.pct>=25?'uang saku tergerus '+r.pct.toFixed(0)+'%.':'tinjau ulang pemanfaatannya.'} Hadis At-Tirmidzi menekankan pentingnya meninggalkan hal yang tidak bermanfaat.`;
-  return o+'\n\n**Langkah praktis:** masukkan ke wishlist, beri jeda 24 jam, lalu beli hanya jika masih masuk daftar kebutuhan dan anggaran.';
+  if(fomo)o+='
+
+Terlihat ada pemicu FOMO atau urgensi waktu. Menurut Cialdini (2009), kelangkaan membuat peluang terasa lebih berharga, dan Przybylski dkk. (2013) menjelaskan dorongan takut tertinggal. QS. Al-A’raf: 31 mengingatkan agar tidak melampaui batas wajar.';
+  if(later)o+='
+
+PayLater hanya menunda beban bayar, bukan menghapusnya. Ukur keputusan dari kapasitas melunasi, bukan kemudahan transaksi.';
+  if(r&&r.zone>0)o+=`
+
+Skor ${r.score}% (${Z[r.zone].n}); ${r.own?'barang serupa masih ada, ':''}${r.pct>=25?'uang saku tergerus '+r.pct.toFixed(0)+'%.':'tinjau ulang pemanfaatannya.'} Hadis At-Tirmidzi menekankan pentingnya meninggalkan hal yang tidak bermanfaat.`;
+  return o+'
+
+**Langkah praktis:** masukkan ke wishlist, beri jeda 24 jam, lalu beli hanya jika masih masuk daftar kebutuhan dan anggaran.';
 }
 async function ask(text,r){
   bubble(text,'me'); hist.push({role:'user',content:text}); const b=bubble('Berpikir…','ai'); let out,src;
