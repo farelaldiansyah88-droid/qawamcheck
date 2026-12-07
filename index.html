@@ -40,7 +40,7 @@
   }
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
 .card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.1rem}
 .mute{color:var(--mute)}.em{color:var(--em)}
 input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem;width:100%;color:var(--ink)}
@@ -62,7 +62,7 @@ label{font-size:.78rem;font-weight:600;color:var(--mute);display:block;margin-bo
 </style>
 </head>
 <body>
-<div class="max-w-4xl mx-auto px-4 py-6">
+<div class="max-w-4xl w-full mx-auto px-4 py-6 flex-1 flex flex-col">
 <header class="mb-5">
   <h1 class="text-3xl font-extrabold">QawamCheck AI</h1>
   <p class="mute">Asisten Anti-Israf & Simulasi Promo Tanggal Kembar. Cek dulu sebelum checkout: apakah ini kebutuhan, atau sekadar dorongan?</p>
@@ -73,6 +73,7 @@ label{font-size:.78rem;font-weight:600;color:var(--mute);display:block;margin-bo
   <button class="tab" data-t="exp">Eksplorasi</button>
 </nav>
 
+<main class="flex-1">
 <!-- SIMULATOR -->
 <section id="sim" class="grid md:grid-cols-2 gap-4">
   <div class="card space-y-3">
@@ -123,6 +124,11 @@ label{font-size:.78rem;font-weight:600;color:var(--mute);display:block;margin-bo
     <div id="dalil" class="space-y-3"></div></div>
   <div><h2 class="font-extrabold text-xl mb-2">Studi Kasus Mahasiswa</h2><div id="cases" class="grid md:grid-cols-3 gap-3"></div></div>
 </section>
+</main>
+
+<footer class="mt-8 pt-4 border-t text-center text-xs mute" style="border-color:var(--line)">
+  <p>Designed by <span class="font-semibold" style="color:var(--ink)">Farel Aldiansyah</span></p>
+</footer>
 
 </div>
 
